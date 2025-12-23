@@ -1,31 +1,28 @@
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.navBar a');
-const header = document.querySelector('.header');
-const headerHeight = header.offsetHeight;
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".navBar a");
+const header = document.querySelector(".header");
 
-window.addEventListener('scroll', () => {
-    let current = '';
+window.addEventListener("scroll", () => {
+  const top = window.scrollY;
 
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - header.offsetHeight;
-        const sectionHeight = section.offsetHeight;
 
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
-        }
-    });
+  header.classList.toggle("scrolled", top > 50);
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-            link.classList.add('active');
-        }
-    });
+  sections.forEach(section => {
+    const offset = section.offsetTop - header.offsetHeight - 1;
+    const height = section.offsetHeight;
+    const id = section.getAttribute("id");
 
-    // optional header color change
-    if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
+    if (top >= offset && top < offset + height) {
+      navLinks.forEach(link => link.classList.remove("active"));
+
+      const activeLink = document.querySelector(
+        `.navBar a[href="#${id}"]`
+      );
+
+      if (activeLink) {
+        activeLink.classList.add("active");
+      }
     }
+  });
 });
